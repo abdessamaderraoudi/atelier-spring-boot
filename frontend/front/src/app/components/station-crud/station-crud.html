@@ -1,0 +1,60 @@
+<div class="crud-container">
+    <h2>Gestion des Stations Service</h2>
+
+    <!-- SECTION 1: Formulaire de Création/Édition -->
+    <div class="card form-section" [class.editing]="isEditing">
+        <h3>{{ isEditing ? 'Modifier la Station' : 'Ajouter une nouvelle Station' }}</h3>
+        
+        <form *ngIf="!isEditing" (ngSubmit)="createStation()">
+            <input type="text" [(ngModel)]="newStation.nom" name="nom" placeholder="Nom de la station" required>
+            <input type="text" [(ngModel)]="newStation.ville" name="ville" placeholder="Ville" required>
+            <input type="text" [(ngModel)]="newStation.adresse" name="adresse" placeholder="Adresse complète" required>
+            <button type="submit" [disabled]="!newStation.nom || !newStation.ville">Ajouter la Station</button>
+        </form>
+
+        <form *ngIf="isEditing && selectedStation" (ngSubmit)="updateStation()">
+            <input type="hidden" [(ngModel)]="selectedStation.id" name="id">
+            <input type="text" [(ngModel)]="selectedStation.nom" name="editNom" placeholder="Nom" required>
+            <input type="text" [(ngModel)]="selectedStation.ville" name="editVille" placeholder="Ville" required>
+            <input type="text" [(ngModel)]="selectedStation.adresse" name="editAdresse" placeholder="Adresse complète" required>
+            
+            <div class="button-group">
+                <button type="submit" class="update-btn">Sauvegarder</button>
+                <button type="button" (click)="cancelEdit()" class="cancel-btn">Annuler</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- SECTION 2: Liste des Stations -->
+    <div class="card list-section">
+        <h3>Liste des Stations (Total : {{ stations.length }})</h3>
+        
+        <table *ngIf="stations.length > 0; else noData">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Ville</th>
+                    <th>Adresse</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let s of stations">
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.nom }}</td>
+                    <td>{{ s.ville }}</td>
+                    <td>{{ s.adresse }}</td>
+                    <td class="actions">
+                        <button (click)="editStation(s)" class="edit-btn">Modifier</button>
+                        <button (click)="deleteStation(s.id)" class="delete-btn">Supprimer</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <ng-template #noData>
+            <p class="no-data">Aucune station trouvée. Ajoutez-en une ci-dessus.</p>
+        </ng-template>
+    </div>
+</div>
